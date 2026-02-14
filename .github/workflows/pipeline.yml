@@ -1,0 +1,23 @@
+name: ci-pipeline
+on:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v6
+
+      - name: setup node
+        uses: actions/setup-node@v3
+        with: 
+          node-version: 22.19
+      - name: install dependencies
+        run: npm install
+      - name: start server
+        run: npm run start
+      - name: do tests
+        run: npm run test
+
+
